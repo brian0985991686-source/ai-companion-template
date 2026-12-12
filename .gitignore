@@ -1,0 +1,29 @@
+# 金鑰、個人資料：絕對不要上傳
+.env
+settings.txt
+desktop/settings.txt
+*.db
+*.db.gz
+data/
+__pycache__/
+
+# 本機狀態（記憶、心情、身體、觸碰紀錄…）
+desktop/*.json
+!desktop/persona/*.json
+desktop/fish_memory_backup/
+desktop/匯入記憶/
+desktop/貼圖/
+desktop/給GitHub的貼圖/
+
+# 不能放進公開倉庫的第三方檔案
+cloud/webapp/vendor/
+cloud/webapp/models/*
+!cloud/webapp/models/README.md
+cloud/memes/*
+!cloud/memes/README.md
+cloud/memes_config.json
+*.moc3
+*.psd
+Demo.exe
+Live2DCubismCore.dll
+live2dcubismcore*.js

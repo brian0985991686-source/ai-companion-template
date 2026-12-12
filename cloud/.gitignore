@@ -1,0 +1,17 @@
+# 金鑰和本機資料：絕對不要上傳
+.env
+data/
+*.db
+*.db.gz
+__pycache__/
+*.mp3
+
+# 不能放進公開倉庫的第三方檔案（部署時由 setup_assets.py 下載）
+webapp/vendor/
+webapp/models/*
+!webapp/models/README.md
+
+# 你自己的貼圖（通常含有別人的圖，公開倉庫不要放）
+memes/*
+!memes/README.md
+memes_config.json

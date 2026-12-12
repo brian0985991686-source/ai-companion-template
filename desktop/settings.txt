@@ -1,0 +1,74 @@
+﻿# ============================================================
+#  大肥鱼 設定檔  ——  用記事本編輯，存檔後重新雙擊 start.bat 就生效
+# ============================================================
+#  * 開頭是 # 的行是說明，會被忽略
+#  * 等號後面直接寫，不要加引號、不要有空格
+#  * 金鑰只放在這個檔案，不要傳給任何人、不要上傳到網路
+#  * 沒有的供應商，金鑰留空就好（會自動略過）
+#  * 她會依下面的順序輪流試：前一家忙線或失敗，就換下一家
+
+# ---------- 金鑰 ----------
+GEMINI_API_KEY=
+GROQ_API_KEY=
+OPENROUTER_API_KEY=
+MISTRAL_API_KEY=
+NVIDIA_API_KEY=
+
+# ---------- 模型名稱 ----------
+# 不知道填什麼：先填好金鑰，雙擊 list_models.bat，它會列出每一家有哪些模型
+GEMINI_MODEL=gemini-3.8-flash
+GROQ_MODEL=
+OPENROUTER_MODEL=
+MISTRAL_MODEL=
+NVIDIA_MODEL=
+# ---------- 嘗試順序（可不填，預設就是這個順序）----------
+# 可用名稱：gemini,groq,openrouter,mistral,nvidia
+ORDER=gemini,groq,openrouter,mistral,nvidia
+
+# ---------- 她（Demo.exe）的位置 ----------
+# 留空 = Demo.exe 和這個檔案在同一個資料夾（建議這樣放）
+# 如果放在不同地方，請填 Demo.exe 所在的資料夾，例如：
+# STAGE_DIR=D:\VTuber\stage
+STAGE_DIR=
+# ---------- 雲端模式：跟 Discord／手機共用記憶（不用可留空）----------
+# REMOTE_URL＝你自己的 Render 網址（例 https://xxxx.onrender.com）；REMOTE_TOKEN＝Render 環境變數 PET_API_TOKEN 的值
+REMOTE_URL=
+REMOTE_TOKEN=
+LOOK_ORDER=gemini,groq,openrouter,mistral,nvidia,OpenRouter,Mistral
+
+# ---------- 撈影片（選填）----------
+# YouTube Data API v3 金鑰（Google Cloud Console 申請，見說明書）。不填＝只幫你開搜尋頁
+YOUTUBE_API_KEY=
+
+# 說話時讓桌面上的她跟著動嘴（0＝關掉）
+MOUTH_SYNC=1
+
+# ---------- 住在桌面（desktop_life.py）：每個功能填 0 就關掉，沒寫就是開著 ----------
+# FOCUS=1            專注陪伴：讀書／寫程式時安靜、戴眼鏡；打電動太久、書開著人不見會念你
+# SIT_REMIND=1       久坐提醒（連續 60 分鐘）
+# DROP=1             拖檔案（圖片、txt、Word、PDF）到她身上或聊天視窗，她幫你看
+# CLIPBOARD=1        複製英文，10 秒內再按一次 Ctrl+C 就翻譯
+# WALK=1             在螢幕下緣走來走去、跳到視窗上緣站著、蹦蹦跳跳、往上游
+# TIME_LOOK=1        依時間換裝、深夜打哈欠
+# GREET=1            開機打招呼、關機／睡眠前說晚安、鎖螢幕說掰掰
+# SYNC=1             跟雲端同步（要 REMOTE_URL＋REMOTE_TOKEN）：提醒、待辦、記帳、好感度、她傳的訊息；
+#                    也把「你在電腦前／鎖螢幕／關機」和專注時間送上去（手機的睡眠紀錄、每週報告用）
+# PTT=1              按住快捷鍵講話
+# PTT_KEY=f8         按住講話的鍵：f1～f12、rctrl、ralt、capslock，或 ctrl+alt+v
+# DESK_LLM=1         念你、打招呼時讓 AI 想台詞（0＝固定台詞，省額度）
+# OWNER_NAME=        她怎麼叫你（沒填用 persona/character.json 的 user_name）
+# FOCUS_PLAY_MINUTES=45
+# FOCUS_IDLE_MINUTES=15
+# FOCUS_STUDY_APPS=  另外算「讀書」的程式（exe 名稱，逗號分隔）
+# FOCUS_STUDY_TITLES=
+# FOCUS_PLAY_APPS=
+# FOCUS_PLAY_TITLES=
+# SIT_MINUTES=60
+# SIT_BREAK_MINUTES=5
+# WALK_EVERY=60
+# WALK_PERCH=1
+# WALK_HOP=1          0＝不要蹦蹦跳跳
+# WALK_SWIM=1         0＝不要往上游
+# WALK_FOOT=
+# SYNC_SECONDS=60
+# 不用再填 WEB_TOKEN（網頁密碼）：新版雲端認得 REMOTE_TOKEN

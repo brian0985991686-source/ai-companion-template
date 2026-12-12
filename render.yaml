@@ -1,0 +1,28 @@
+# Render Blueprint（可選）：Render → New → Blueprint → 選你的倉庫，就會照這份建立服務。
+# 也可以不用這個檔，照 docs/02_從零部署.md 手動建立 Web Service。
+services:
+  - type: web
+    name: my-companion
+    runtime: python
+    plan: free
+    rootDir: cloud
+    buildCommand: pip install -r requirements.txt && python setup_assets.py
+    startCommand: python bot.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.1"
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: TARGET_CHANNEL_ID
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: WEB_ACCESS_TOKEN
+        generateValue: true
+      - key: PET_API_TOKEN
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false

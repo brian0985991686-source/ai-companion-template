@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="__APP_NAME__">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1424">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#eaf2fb">
+  <title>蔚 · 鯨魚少女</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/redesign.css">
+  <link rel="stylesheet" href="/theme.css">
+  <script>
+    // 🛟 防白屏：檔案沒載到（Render 正在重開）、程式出錯、畫面（WebGL）被手機收回時，
+    // 不要留一片空白：顯示「她在醒來中」，等伺服器好了自己重新整理。連續 3 次還不行就停下來讓你按。
+    (function () {
+      var W = window, shown = false, booted = false, box = null
+      var KEY = 'whale_boot_retry'
+      function tries() {
+        try { var t = JSON.parse(sessionStorage.getItem(KEY) || '{}'); return Date.now() - (t.at || 0) < 300000 ? (t.n || 0) : 0 } catch (e) { return 0 }
+      }
+      function addTry() { try { sessionStorage.setItem(KEY, JSON.stringify({ n: tries() + 1, at: Date.now() })) } catch (e) {} }
+      function el(tag, css, text) { var e = document.createElement(tag); e.style.cssText = css; if (text) e.textContent = text; return e }
+      function show(title, detail, auto) {
+        if (!document.body) { document.addEventListener('DOMContentLoaded', function () { show(title, detail, auto) }); return }
+        if (!box) {
+          box = el('div', 'position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:#0b1424;color:#e8f1ff;font:16px/1.5 -apple-system,system-ui,sans-serif')
+          box.id = 'boot-guard'
+          document.body.appendChild(box)
+        }
+        box.innerHTML = ''
+        box.appendChild(el('div', 'font-size:44px', '🐋'))
+        box.appendChild(el('div', 'font-size:19px;font-weight:600', title))
+        var msg = el('div', 'opacity:.75;font-size:14px;max-width:320px', detail)
+        box.appendChild(msg)
+        var btn = el('button', 'margin-top:6px;padding:10px 22px;border:0;border-radius:999px;background:#3b82f6;color:#fff;font-size:15px', '重新整理')
+        btn.onclick = function () { try { sessionStorage.removeItem(KEY) } catch (e) {} location.reload() }
+        box.appendChild(btn)
+        if (shown) return
+        shown = true
+        if (!auto || tries() >= 3) { msg.textContent = detail + '（試了幾次還是不行，等一下再按「重新整理」）'; return }
+        // 每 4 秒問一次伺服器醒了沒，醒了就自己重新整理
+        var poll = function () {
+          fetch('/healthz', { cache: 'no-store' }).then(function (r) {
+            if (r.ok) { addTry(); setTimeout(function () { location.reload() }, 800) } else setTimeout(poll, 4000)
+          }).catch(function () { setTimeout(poll, 4000) })
+        }
+        setTimeout(poll, 2000)
+      }
+      W.__whaleBoot = {
+        ok: function () { booted = true; try { sessionStorage.removeItem(KEY) } catch (e) {} },
+        fail: function (why) { show('她在醒來中…', why || '伺服器剛重開，等一下就好', true) },
+      }
+      // 檔案（app.js、樣式、模型）沒載到：通常是 Render 正在重開
+      W.addEventListener('error', function (ev) {
+        var t = ev.target
+        if (t && t !== W) {   // 是某個檔案載入失敗（圖片沒載到不算）
+          if (!booted && (t.tagName === 'SCRIPT' || (t.tagName === 'LINK' && t.rel === 'stylesheet')))
+            W.__whaleBoot.fail('有檔案沒載到，伺服器可能剛重開')
+          return
+        }
+        if (!booted) W.__whaleBoot.fail('網頁程式出錯了：' + String(ev.message || '').slice(0, 80))
+      }, true)
+      // 45 秒還沒開起來
+      setTimeout(function () { if (!booted) W.__whaleBoot.fail('載入太久了，伺服器可能還在醒來') }, 45000)
+      // 手機把 Live2D 畫面（WebGL）收回去 → 畫面會變白。3 秒內沒自己恢復就重新整理（在背景的話等你回來再整理）
+      var lostTimer = 0, needReload = false
+      W.addEventListener('webglcontextlost', function () {
+        clearTimeout(lostTimer)
+        lostTimer = setTimeout(function () {
+          if (document.visibilityState === 'visible') { show('畫面重新整理中…', '手機把畫面收回去了，馬上回來', false); setTimeout(function () { location.reload() }, 600) }
+          else needReload = true
+        }, 3000)
+      }, true)
+      W.addEventListener('webglcontextrestored', function () { clearTimeout(lostTimer); needReload = false }, true)
+      document.addEventListener('visibilitychange', function () {
+        if (needReload && document.visibilityState === 'visible') { needReload = false; location.reload() }
+      })
+    })()
+  </script>
+  <script>
+    // 🎨 主題先套用（theme.js 晚一點才載入，這樣打開時不會閃一下別的顏色）
+    try {
+      var r = document.documentElement, ls = localStorage, h = new Date(Date.now() + (new Date().getTimezoneOffset() + 480) * 60000).getHours()
+      var night = h >= 19 || h < 6, m = ls.getItem('whale_theme_mode') || 'system', a = ls.getItem('whale_theme_accent')
+      if (m === 'auto') m = night ? 'dark' : 'light'
+      if (m === 'light' || m === 'dark') r.dataset.mode = m
+      if (a && a !== 'sea') r.dataset.accent = a
+      if (night && ls.getItem('whale_theme_dim') !== '0') r.classList.add('dim')
+    } catch (e) {}
+  </script>
+  <script type="importmap">
+  {
+    "imports": {
+      "pixi.js": "/vendor8/pixi.js/dist/pixi.min.mjs",
+      "untitled-pixi-live2d-engine/cubism": "/vendor8/untitled-pixi-live2d-engine/dist/cubism.es.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <!-- 背景與 Live2D 舞台 -->
+    <div id="stage-bg"></div>
+    <div id="stage"></div>
+
+    <!-- 頂部：左邊是狀態（讓你知道她在幹嘛），右邊只留兩顆：📅 行事曆、☰ 選單 -->
+    <header id="topbar">
+      <div class="status-pill" id="status-pill" role="status" aria-live="polite">
+        <span class="dot" id="status-dot"></span>
+        <span id="status-text">載入模型中…</span>
+      </div>
+      <div class="top-primary">
+        <button class="icon-btn" id="btn-calendar" type="button" title="行事曆" aria-label="行事曆">
+          <span aria-hidden="true">📅</span><span class="badge hidden" id="cal-badge"></span>
+        </button>
+        <button class="icon-btn" id="btn-menu" type="button" title="選單" aria-label="打開選單" aria-expanded="false" aria-controls="side-drawer">
+          <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+      </div>
+      <!-- 舊按鈕放這裡（看不到），其他功能也會把按鈕加進來，ui.js 會把它們整理到側拉選單 -->
+      <div class="top-actions" aria-hidden="true">
+        <button class="icon-btn" id="btn-actions" title="互動與換裝" aria-label="互動與換裝" tabindex="-1">✨</button>
+        <button class="icon-btn" id="btn-tts-toggle" title="語音開關" aria-label="語音開關" tabindex="-1">🔊</button>
+        <button class="icon-btn" id="btn-history" title="聊天紀錄" aria-label="聊天紀錄" tabindex="-1">💬</button>
+      </div>
+    </header>
+
+    <!-- 今天面板：點上面那排小膠囊打開（我的課表＋蔚的狀態，home.js 填內容） -->
+    <section id="today" class="today hidden" aria-label="今天"></section>
+
+    <!-- 提醒橫幅：時間到時從上面滑下來 -->
+    <div id="remind-banner" class="hidden" role="alert"></div>
+
+    <!-- 快捷互動面板 -->
+    <div id="quick-panel" class="glass sheet-like hidden" role="dialog" aria-label="互動與換裝">
+      <div class="quick-title">互動與換裝</div>
+      <div class="quick-grid">
+        <button class="chip" data-cmd="【情緒|傲娇】">傲嬌</button>
+        <button class="chip" data-cmd="【情緒|害羞】">害羞</button>
+        <button class="chip" data-cmd="【情緒|得意】">得意</button>
+        <button class="chip" data-cmd="【情緒|撒娇】">撒嬌</button>
+        <button class="chip" data-cmd="【動作|挥手打招呼】">打招呼</button>
+        <button class="chip" data-cmd="【動作|捂嘴偷笑】">偷笑</button>
+        <button class="chip" data-cmd="【換裙|切換】">換長/短裙</button>
+        <button class="chip" data-cmd="【尾巴|切換】">尾巴開關</button>
+        <button class="chip" data-cmd="【表情|黑框眼镜】">戴眼鏡</button>
+        <button class="chip" data-cmd="【停|全部】">恢復預設</button>
+      </div>
+    </div>
+
+    <!-- 下方：字幕泡泡、快捷列（按 ＋）、打字列＋說話按鈕（home.js 管顯示） -->
+    <footer id="bottom-dock">
+      <div id="subtitle-box" class="glass hidden" aria-live="polite">
+        <div id="subtitle-speaker">蔚</div>
+        <div id="subtitle-text"></div>
+      </div>
+
+      <div id="tray" class="tray hidden" role="toolbar" aria-label="快捷功能"></div>
+
+      <div class="composer">
+        <button class="round-btn" id="btn-plus" type="button" aria-label="更多功能" aria-expanded="false" aria-controls="tray"><span aria-hidden="true">＋</span></button>
+        <div id="text-input-bar" class="glass">
+          <input id="text-input" type="text" placeholder="跟蔚說話…" autocomplete="off" enterkeyhint="send" aria-label="輸入訊息（也可以打「提醒我明天3點交報告」）">
+          <button id="btn-tap-talk" type="button" title="點一下開始錄音，再點一下送出" aria-label="點一下錄音，再點一下送出">🎙️</button>
+          <button id="btn-send" type="button" aria-label="送出" class="hidden">↑</button>
+        </div>
+        <button id="btn-mic" type="button" aria-label="按住說話">
+          <span class="mic-ring"></span>
+          <span class="mic-ico" aria-hidden="true">🎤</span>
+          <span class="mic-label" id="mic-label">按住說話</span>
+        </button>
+      </div>
+
+      <!-- 舊的 ⌨️ 按鈕：打字列現在一直都在，留著給 app.js 綁定用 -->
+      <div id="controls" hidden>
+        <button id="btn-keyboard" type="button" tabindex="-1" aria-hidden="true">⌨️</button>
+      </div>
+    </footer>
+
+    <!-- 側拉選單：行事曆＋所有功能 -->
+    <div id="drawer-scrim" class="scrim hidden"></div>
+    <aside id="side-drawer" class="side-drawer" aria-hidden="true" aria-label="選單">
+      <div class="sd-head">
+        <div class="seg" role="tablist">
+          <button type="button" role="tab" data-tab="cal" aria-selected="true">📅 行事曆</button>
+          <button type="button" role="tab" data-tab="menu" aria-selected="false">☰ 功能</button>
+        </div>
+        <button type="button" class="sd-close" id="btn-close-drawer" aria-label="關閉選單">✕</button>
+      </div>
+      <div class="sd-body">
+        <section id="tab-cal" class="sd-tab" role="tabpanel"></section>
+        <section id="tab-menu" class="sd-tab hidden" role="tabpanel"></section>
+      </div>
+    </aside>
+
+    <!-- 聊天紀錄 -->
+    <div id="history-drawer" class="drawer hidden">
+      <div class="drawer-backdrop" id="history-backdrop"></div>
+      <div class="drawer-sheet glass" role="dialog" aria-label="聊天紀錄">
+        <div class="grabber"></div>
+        <div class="drawer-header">
+          <span>聊天紀錄（跟 Discord 同步）</span>
+          <button class="icon-btn" id="btn-close-history" type="button" aria-label="關閉">✕</button>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </div>
+    </div>
+
+    <!-- 小提示（可以「復原」） -->
+    <div id="toast" class="hidden" role="status" aria-live="polite"></div>
+
+    <!-- 存取密碼（伺服器有設 WEB_ACCESS_TOKEN 才會出現） -->
+    <div id="auth-modal" class="modal hidden">
+      <div class="modal-card glass">
+        <h3>輸入密碼</h3>
+        <p>就是 Render 環境變數 <code>WEB_ACCESS_TOKEN</code> 的那串。這台手機會記住，下次不用再打。</p>
+        <input id="auth-input" type="password" placeholder="密碼" enterkeyhint="done" aria-label="密碼">
+        <div id="auth-error" class="auth-error hidden"></div>
+        <button id="auth-submit" type="button">解鎖</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+  <script type="module" src="/schedule.js"></script>
+</body>
+</html>

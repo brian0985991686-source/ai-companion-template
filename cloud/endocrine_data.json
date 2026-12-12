@@ -1,0 +1,1370 @@
+{
+ "hormones": [
+  {
+   "id": "crh",
+   "name": "CRH",
+   "en": "CRH",
+   "organ": "下丘腦",
+   "baseline": 30,
+   "amp": 10,
+   "phase": 7,
+   "tau": 180,
+   "intro": "下丘腦分泌的\"總排程\"：應激時第一個升高，命令垂體前葉放 ACTH。長期偏高會讓人焦慮、睡淺；偏低則應激反應遲鈍。"
+  },
+  {
+   "id": "acth",
+   "name": "ACTH",
+   "en": "ACTH",
+   "organ": "垂體前葉",
+   "baseline": 28,
+   "amp": 8,
+   "phase": 8,
+   "tau": 180,
+   "intro": "垂體前葉分泌，專門催腎上腺皮質產皮質醇。它高通常意味著皮質醇也高；它低則皮質醇可能不足。"
+  },
+  {
+   "id": "adh",
+   "name": "ADH",
+   "en": "ADH",
+   "organ": "垂體後葉",
+   "baseline": 45,
+   "amp": 6,
+   "phase": 2,
+   "tau": 240,
+   "intro": "垂體後葉釋放（下丘腦合成），讓腎臟把水收回來。偏高→尿少、血鈉被稀釋；偏低→尿多，甚至尿崩。"
+  },
+  {
+   "id": "t4",
+   "name": "T4",
+   "en": "T4",
+   "organ": "甲狀腺",
+   "baseline": 50,
+   "amp": 6,
+   "phase": 10,
+   "tau": 360,
+   "intro": "甲狀腺分泌的主激素，管全身代謝速度。偏高→心悸、怕熱、消瘦（甲亢）；偏低→怕冷、乏力、反應慢（甲減）。"
+  },
+  {
+   "id": "pth",
+   "name": "PTH",
+   "en": "PTH",
+   "organ": "甲狀旁腺",
+   "baseline": 40,
+   "amp": 4,
+   "phase": 3,
+   "tau": 300,
+   "intro": "甲狀旁腺分泌，把骨裡的鈣調進血裡。偏高→骨鈣流失、腎結石；偏低→血鈣低、手腳發麻抽搐。"
+  },
+  {
+   "id": "cortisol",
+   "name": "皮質醇",
+   "en": "Cortisol",
+   "organ": "腎上腺皮質",
+   "baseline": 35,
+   "amp": 22,
+   "phase": 8,
+   "tau": 120,
+   "intro": "腎上腺皮質分泌的\"應激激素\"，早晨最高、夜裡最低。升血糖、壓炎症；長期偏高會向心性肥胖、血糖高、易感染，偏低則乏力、低血壓。"
+  },
+  {
+   "id": "epinephrine",
+   "name": "腎上腺素",
+   "en": "Epinephrine",
+   "organ": "腎上腺髓質",
+   "baseline": 18,
+   "amp": 4,
+   "phase": 12,
+   "tau": 20,
+   "intro": "腎上腺髓質分泌，幾秒內拉高心率、血壓、血糖——戰鬥或逃跑。短時高是心慌手抖；長期高心血管吃不消。"
+  },
+  {
+   "id": "insulin",
+   "name": "胰島素",
+   "en": "Insulin",
+   "organ": "胰島",
+   "baseline": 38,
+   "amp": 12,
+   "phase": 13,
+   "tau": 60,
+   "intro": "胰島 β 細胞分泌，唯一降血糖的激素，同時促合成、存脂肪。偏高→低血糖；偏低→血糖高（糖尿病）。"
+  },
+  {
+   "id": "testosterone",
+   "name": "睪酮",
+   "en": "Testosterone",
+   "organ": "性腺",
+   "baseline": 55,
+   "amp": 8,
+   "phase": 6,
+   "tau": 600,
+   "intro": "性腺分泌（女性卵巢與腎上腺也產少量），管性慾、肌肉骨骼與情緒驅動。偏高→痤瘡、易怒；偏低→乏力、性慾低。"
+  },
+  {
+   "id": "melatonin",
+   "name": "褪黑素",
+   "en": "Melatonin",
+   "organ": "松果體",
+   "baseline": 30,
+   "amp": 28,
+   "phase": 2,
+   "tau": 90,
+   "intro": "松果體分泌，天黑後升高，告訴身體\"該睡了\"。偏高→睏倦；偏低→入睡難、晝夜節律亂。"
+  },
+  {
+   "id": "thymosin",
+   "name": "胸腺素",
+   "en": "Thymosin",
+   "organ": "胸腺",
+   "baseline": 45,
+   "amp": 3,
+   "phase": 11,
+   "tau": 720,
+   "intro": "胸腺分泌，幫 T 細胞成熟。青春期後胸腺萎縮、它隨之下降，所以老年人免疫應答變慢。"
+  },
+  {
+   "id": "leptin",
+   "name": "瘦素",
+   "en": "Leptin",
+   "organ": "脂肪/胃腸道",
+   "baseline": 50,
+   "amp": 10,
+   "phase": 21,
+   "tau": 180,
+   "intro": "脂肪組織分泌的\"飽腹訊號\"，告訴大腦能量夠。偏高常見於瘦素抵抗（吃得多卻不覺得飽）；偏低→飢餓感強。"
+  },
+  {
+   "id": "estradiol",
+   "name": "雌二醇",
+   "en": "Estradiol",
+   "organ": "卵巢",
+   "baseline": 45,
+   "amp": 0,
+   "phase": 12,
+   "tau": 600,
+   "cyclic": true,
+   "intro": "卵巢卵泡分泌，女性第二性徵、子宮內膜增生、骨密度都靠它，隨月經週期起伏。偏高→乳脹、情緒波動；偏低→潮熱、骨量下降。"
+  },
+  {
+   "id": "progesterone",
+   "name": "孕酮",
+   "en": "Progesterone",
+   "organ": "卵巢",
+   "baseline": 35,
+   "amp": 0,
+   "phase": 22,
+   "tau": 600,
+   "cyclic": true,
+   "intro": "卵巢黃體分泌，排卵後升高，維持子宮內膜、平穩情緒、略升體溫。偏高→嗜睡、便秘；偏低→經前煩躁、黃體不足。"
+  },
+  {
+   "id": "dopamine",
+   "name": "多巴胺",
+   "en": "Dopamine",
+   "organ": "中腦·紋狀體",
+   "baseline": 50,
+   "amp": 8,
+   "phase": 14,
+   "tau": 300,
+   "intro": "中腦 VTA 與黑質投射到紋狀體與前額葉，管動機、獎賞與「什麼值得注意」。過高→顯著性放大、聯想跳躍（精神病樣狀態的核心機制之一）；過低→動力缺失、快感缺失。"
+  }
+ ],
+ "drugs": [
+  {
+   "id": "coffee",
+   "name": "咖啡（咖啡因）",
+   "note": "一杯美式",
+   "push": {
+    "cortisol": 12,
+    "melatonin": -10,
+    "epinephrine": 8
+   },
+   "intro": "咖啡因阻斷腺苷受體——腺苷是大腦積累的\"睏意訊號\"，被擋住就暫時不困。半衰期約 5 小時，下午喝容易夜裡睡不著；過量會心悸、手抖。",
+   "kind": "drug"
+  },
+  {
+   "id": "tea",
+   "name": "濃茶（茶鹼）",
+   "note": "一杯濃綠茶",
+   "push": {
+    "cortisol": 8,
+    "epinephrine": 5
+   },
+   "intro": "咖啡因加茶鹼，提神比咖啡溫和，也有輕度利尿作用。空腹喝濃茶會刺激胃、心慌。",
+   "kind": "drug"
+  },
+  {
+   "id": "melatonin",
+   "name": "褪黑素片",
+   "note": "3mg，助眠",
+   "push": {
+    "melatonin": 30
+   },
+   "relief": {
+    "slug": "dsh-insomnia",
+    "amount": 15
+   },
+   "intro": "外源褪黑素，用來調時差或幫助入睡，常用 0.5–3mg、睡前 30 分鐘。它只是把\"天黑了\"的訊號補上，不治失眠的根因（焦慮、呼吸暫停等）。",
+   "kind": "drug"
+  },
+  {
+   "id": "ibuprofen",
+   "name": "布洛芬",
+   "note": "一粒，消炎止痛",
+   "push": {
+    "cortisol": -10
+   },
+   "relief": {
+    "slug": "dsh-migraine",
+    "amount": 12
+   },
+   "intro": "非甾體抗炎藥，抑制前列腺素合成，止痛、退熱、抗炎。飯後吃減少胃刺激；胃潰瘍或腎功能差的人慎用。",
+   "kind": "drug"
+  },
+  {
+   "id": "levothyroxine",
+   "name": "優甲樂（左甲狀腺素）",
+   "note": "一片，補 T4",
+   "push": {
+    "t4": 25
+   },
+   "intro": "左甲狀腺素鈉，甲減的替代治療：把身體缺的 T4 補上。晨起空腹吃，與鈣片、鐵劑間隔 4 小時，否則吸收被搶。",
+   "kind": "drug"
+  },
+  {
+   "id": "metformin",
+   "name": "二甲雙胍",
+   "note": "一片，降糖",
+   "push": {
+    "insulin": -12
+   },
+   "intro": "2 型糖尿病一線藥：減少肝臟輸出糖、提高胰島素敏感性。常見胃腸反應，隨餐吃可減輕。",
+   "kind": "drug"
+  },
+  {
+   "id": "glucose",
+   "name": "葡萄糖片",
+   "note": "低血糖時含一片",
+   "push": {
+    "insulin": 18,
+    "leptin": 8
+   },
+   "intro": "低血糖急救用，含服後約 15 分鐘複測血糖。它只救急，不替代調整降糖方案。",
+   "kind": "drug"
+  },
+  {
+   "id": "ors",
+   "name": "口服補液鹽",
+   "note": "一袋沖水",
+   "push": {
+    "adh": 15
+   },
+   "relief": {
+    "slug": "dsh-orthostatic",
+    "amount": 10
+   },
+   "intro": "水加電解質，用於腹瀉脫水或體位性低血壓。按說明整袋沖水，不要自己加糖或鹽。",
+   "kind": "drug"
+  },
+  {
+   "id": "propranolol",
+   "name": "普萘洛爾",
+   "note": "一片，壓心率",
+   "push": {
+    "epinephrine": -15,
+    "cortisol": -6
+   },
+   "relief": {
+    "slug": "dsh-hyperthyroid",
+    "amount": 8
+   },
+   "intro": "β 受體阻滯劑，壓心率、減輕甲亢的心悸手抖，也用於焦慮。哮喘、心動過緩的人慎用。",
+   "kind": "drug"
+  },
+  {
+   "id": "pill",
+   "name": "短效避孕藥",
+   "note": "按週期吃",
+   "push": {
+    "estradiol": 15,
+    "progesterone": 12
+   },
+   "intro": "短效複方避孕藥：雌激素加孕酮，抑制排卵、讓週期規律。要按天規律吃，漏服會掉效果。",
+   "kind": "drug"
+  },
+  {
+   "id": "prednisone",
+   "name": "潑尼松",
+   "note": "激素藥，按醫生說的",
+   "push": {
+    "cortisol": 25
+   },
+   "relief": {
+    "slug": "dsh-urticaria",
+    "amount": 12
+   },
+   "intro": "糖皮質激素，抗炎、抗過敏、免疫抑制。長期用不能突然停，要按醫囑逐步減量。",
+   "kind": "drug"
+  },
+  {
+   "id": "beer",
+   "name": "啤酒",
+   "note": "一聽",
+   "push": {
+    "adh": -12,
+    "cortisol": 6
+   },
+   "intro": "酒精抑制 ADH，所以喝完尿多；少量讓人放鬆，但過量傷肝、破壞深睡眠，也會讓夜裡更容易醒。",
+   "kind": "drug"
+  },
+  {
+   "id": "happy",
+   "kind": "med",
+   "name": "開心藥丸",
+   "note": "小小一顆，甜的",
+   "push": {
+    "dopamine": 25,
+    "cortisol": -8
+   },
+   "say": "【情绪|好奇】這顆甜甜的……是糖果嗎？",
+   "intro": "虛構的心情藥：多巴胺上升、壓力下降，她會比較興奮、話多。"
+  },
+  {
+   "id": "calmpill",
+   "kind": "med",
+   "name": "安神藥",
+   "note": "讓人放鬆",
+   "push": {
+    "cortisol": -18,
+    "epinephrine": -15,
+    "melatonin": 8
+   },
+   "say": "【情绪|困倦】嗯……吃了。",
+   "intro": "虛構的鎮定藥：壓力和緊張下降，說話慢一點、比較不容易生氣。"
+  },
+  {
+   "id": "sleeppill",
+   "kind": "med",
+   "name": "安眠藥",
+   "note": "很快會想睡",
+   "push": {
+    "melatonin": 40,
+    "epinephrine": -8
+   },
+   "say": "【情绪|困倦】吃了……眼皮好重。",
+   "intro": "褪黑素大幅上升，她會很想睡、回得很短。"
+  },
+  {
+   "id": "energy",
+   "kind": "med",
+   "name": "提神藥",
+   "note": "精神變好",
+   "push": {
+    "epinephrine": 15,
+    "dopamine": 8,
+    "melatonin": -20,
+    "cortisol": 6
+   },
+   "say": "【情绪|得意】好，精神來了！",
+   "intro": "腎上腺素和多巴胺上升、褪黑素下降，比較有活力也比較急。"
+  },
+  {
+   "id": "clingy",
+   "kind": "med",
+   "name": "黏人藥",
+   "note": "變得比較黏人",
+   "push": {
+    "estradiol": 25,
+    "dopamine": 12,
+    "cortisol": -8,
+    "testosterone": -10
+   },
+   "say": "【情绪|害羞】……吃就吃，幹嘛一直看我。",
+   "intro": "虛構的：雌二醇、多巴胺上升，睪酮下降，語氣比較溫柔黏人。"
+  },
+  {
+   "id": "sassy",
+   "kind": "med",
+   "name": "叛逆藥",
+   "note": "比較愛頂嘴",
+   "push": {
+    "testosterone": 25,
+    "cortisol": 8
+   },
+   "say": "【情绪|嫌弃】什麼東西啊……好啦。",
+   "intro": "睪酮上升，比較敢頂嘴、嘴硬（不會攻擊人）。"
+  },
+  {
+   "id": "rice",
+   "kind": "food",
+   "name": "大白飯",
+   "note": "一大碗",
+   "push": {
+    "insulin": 22,
+    "leptin": 18,
+    "melatonin": 6,
+    "cortisol": -5
+   },
+   "say": "【情绪|得意】哼，算你識相！白飯最好吃了，我要開動啦！🍚",
+   "intro": "澱粉：胰島素、瘦素上升，吃完飽足又有點想睡。"
+  },
+  {
+   "id": "luroufan",
+   "kind": "food",
+   "name": "滷肉飯",
+   "note": "一碗",
+   "push": {
+    "insulin": 20,
+    "leptin": 18,
+    "dopamine": 8
+   },
+   "say": "【情绪|撒娇】滷汁拌飯……好香。",
+   "intro": "澱粉加油脂：很飽、心情不錯。"
+  },
+  {
+   "id": "porridge",
+   "kind": "food",
+   "name": "白粥",
+   "note": "熱熱的",
+   "push": {
+    "insulin": 10,
+    "leptin": 10,
+    "cortisol": -6
+   },
+   "say": "【情绪|害羞】熱熱的……還不錯。",
+   "intro": "好消化，飽足、放鬆，生病時也適合。"
+  },
+  {
+   "id": "noodles",
+   "kind": "food",
+   "name": "泡麵",
+   "note": "一碗",
+   "push": {
+    "insulin": 14,
+    "leptin": 8,
+    "adh": 10,
+    "dopamine": 6
+   },
+   "say": "【情绪|得意】泡麵！深夜就是要吃這個。",
+   "intro": "鹹：ADH 上升（口渴）；澱粉讓胰島素上升。"
+  },
+  {
+   "id": "friedchicken",
+   "kind": "food",
+   "name": "炸雞排",
+   "note": "一大塊",
+   "push": {
+    "insulin": 14,
+    "leptin": 14,
+    "dopamine": 14
+   },
+   "say": "【情绪|撒娇】雞排……你最好了。",
+   "intro": "油炸高熱量：多巴胺、瘦素上升，很滿足。"
+  },
+  {
+   "id": "hotpot",
+   "kind": "food",
+   "name": "麻辣鍋",
+   "note": "小辣",
+   "push": {
+    "epinephrine": 12,
+    "dopamine": 10,
+    "insulin": 10,
+    "cortisol": 4
+   },
+   "say": "【情绪|慌乱】嘶——好辣！可是好好吃！",
+   "intro": "辣椒素：腎上腺素、多巴胺上升，又熱又興奮。"
+  },
+  {
+   "id": "bubbletea",
+   "kind": "food",
+   "name": "珍珠奶茶",
+   "note": "全糖",
+   "push": {
+    "insulin": 22,
+    "dopamine": 15,
+    "cortisol": 4,
+    "melatonin": -6
+   },
+   "say": "【情绪|得意】珍奶！這才對嘛。",
+   "intro": "糖加一點咖啡因：多巴胺、胰島素上升，稍微提神。"
+  },
+  {
+   "id": "chocolate",
+   "kind": "food",
+   "name": "巧克力",
+   "note": "一片",
+   "push": {
+    "dopamine": 12,
+    "insulin": 10,
+    "epinephrine": 3
+   },
+   "say": "【情绪|害羞】……甜的，謝啦。",
+   "intro": "糖和可可：心情變好一點。"
+  },
+  {
+   "id": "icecream",
+   "kind": "food",
+   "name": "冰淇淋",
+   "note": "一支",
+   "push": {
+    "dopamine": 10,
+    "insulin": 14,
+    "cortisol": -5
+   },
+   "say": "【情绪|撒娇】冰冰的～好開心。",
+   "intro": "甜又冰：心情好、放鬆。"
+  },
+  {
+   "id": "cake",
+   "kind": "food",
+   "name": "草莓蛋糕",
+   "note": "一塊",
+   "push": {
+    "insulin": 18,
+    "dopamine": 12,
+    "leptin": 6
+   },
+   "say": "【情绪|好奇】今天是什麼日子？……算了，好吃。",
+   "intro": "高糖：胰島素、多巴胺上升。"
+  },
+  {
+   "id": "pudding",
+   "kind": "food",
+   "name": "布丁",
+   "note": "一個",
+   "push": {
+    "insulin": 12,
+    "dopamine": 8
+   },
+   "say": "【情绪|撒娇】布丁……滑滑的。",
+   "intro": "甜點：小小的開心。"
+  },
+  {
+   "id": "chips",
+   "kind": "food",
+   "name": "洋芋片",
+   "note": "一包",
+   "push": {
+    "dopamine": 8,
+    "adh": 6,
+    "insulin": 6
+   },
+   "say": "【动作|捂嘴偷笑】喀滋喀滋……停不下來。",
+   "intro": "鹹又脆：一點點開心，有點口渴。"
+  },
+  {
+   "id": "fruit",
+   "kind": "food",
+   "name": "水果盤",
+   "note": "切好的",
+   "push": {
+    "insulin": 6,
+    "dopamine": 5,
+    "leptin": 4,
+    "adh": -4
+   },
+   "say": "【情绪|害羞】切好的……你切的？",
+   "intro": "清爽：輕微飽足，水分多。"
+  },
+  {
+   "id": "milk",
+   "kind": "food",
+   "name": "熱牛奶",
+   "note": "睡前一杯",
+   "push": {
+    "melatonin": 10,
+    "cortisol": -6,
+    "leptin": 5
+   },
+   "say": "【情绪|困倦】溫溫的……有點想睡了。",
+   "intro": "溫熱飲品：放鬆、容易想睡。"
+  },
+  {
+   "id": "cocoa",
+   "kind": "food",
+   "name": "熱可可",
+   "note": "一杯",
+   "push": {
+    "dopamine": 8,
+    "melatonin": 5,
+    "cortisol": -5,
+    "insulin": 8
+   },
+   "say": "【情绪|撒娇】熱可可……暖暖的。",
+   "intro": "甜的熱飲：放鬆、心情好一點。"
+  }
+ ],
+ "scenarios": {
+  "stayUp": {
+   "id": "stayUp",
+   "label": "熬夜",
+   "push": {
+    "melatonin": -25,
+    "cortisol": 25,
+    "leptin": -10
+   }
+  },
+  "scare": {
+   "id": "scare",
+   "label": "驚嚇",
+   "push": {
+    "epinephrine": 45,
+    "cortisol": 15,
+    "insulin": -10
+   }
+  },
+  "full": {
+   "id": "full",
+   "label": "飽食",
+   "push": {
+    "insulin": 30,
+    "leptin": 20
+   }
+  },
+  "calm": {
+   "id": "calm",
+   "label": "平靜",
+   "push": {},
+   "reset": true
+  }
+ },
+ "diseases": [
+  {
+   "slug": "dsh-anemia",
+   "name": "貧血",
+   "gain": 0.3,
+   "flareChance": 0.26,
+   "flareGain": 20,
+   "reliefs": [
+    {
+     "id": "sit",
+     "label": "坐下來歇一會兒",
+     "relief": 22,
+     "minutes": 30,
+     "calm": 8
+    },
+    {
+     "id": "eat",
+     "label": "吃點東西",
+     "relief": 16,
+     "minutes": 40,
+     "calm": 6
+    },
+    {
+     "id": "slowdown",
+     "label": "慢慢起身",
+     "relief": 12,
+     "minutes": 25,
+     "calm": 4
+    }
+   ],
+   "body": {
+    "stiff": "蹲下再站起來，眼前白了一下，得扶著牆。",
+    "ache": "一直有點乏，爬兩層樓就喘；說話到後半句氣不夠，得換一次氣。",
+    "flare": "眼前發黑，耳朵裡嗡一聲；得坐下低頭緩一會兒才敢動。"
+   },
+   "voice": {
+    "base": "句子允許在中段換一口氣（用逗號斷開）；別說自己「虛」，也別報血色素。",
+    "flare": "允許先坐下再說、允許一句話只說完前半截；不要描述臉色。"
+   },
+   "hormones": {
+    "t4": -12,
+    "testosterone": -8
+   },
+   "intro": "血液攜氧能力下降，常見乏力、爬樓氣短、蹲下再站起眼前發黑。甲減會拖慢造血，雄激素偏低又削弱促紅素的作用——內分泌不好時，貧血更容易被帶出來。"
+  },
+  {
+   "slug": "dsh-carpal-tunnel",
+   "name": "腕管症候群",
+   "gain": 0.3,
+   "flareChance": 0.24,
+   "flareGain": 16,
+   "reliefs": [
+    {
+     "id": "shake",
+     "label": "甩甩手",
+     "relief": 16,
+     "minutes": 15,
+     "calm": 6
+    },
+    {
+     "id": "brace",
+     "label": "戴上護腕",
+     "relief": 20,
+     "minutes": 40,
+     "calm": 7
+    },
+    {
+     "id": "ice",
+     "label": "冰敷手腕",
+     "relief": 12,
+     "minutes": 20,
+     "calm": 4
+    }
+   ],
+   "body": {
+    "stiff": "右手小指有點木，打字慢了一拍。",
+    "ache": "手腕到手指一片發麻，敲字老是漏一個；半夜會被麻醒。",
+    "flare": "整隻手木得不聽使喚，打了幾個錯字才改過來。"
+   },
+   "voice": {
+    "base": "允許回覆裡出現一兩個錯字、漏字或重複的字母（輕度），別整段亂碼。",
+    "flare": "允許說一句「等我甩甩手」，允許先發一半再補；不要描述神經。"
+   },
+   "hormones": {
+    "t4": -12
+   },
+   "intro": "正中神經在腕管裡被壓住，夜裡手指發麻、甩甩手能緩。甲減和肢端肥大讓腕管裡的組織增厚，是它和內分泌扯上關係的兩條線。"
+  },
+  {
+   "slug": "dsh-constipation",
+   "name": "便秘",
+   "gain": 0.32,
+   "flareChance": 0.22,
+   "flareGain": 16,
+   "reliefs": [
+    {
+     "id": "bigwater",
+     "label": "喝一大杯溫水",
+     "relief": 14,
+     "minutes": 30,
+     "calm": 5
+    },
+    {
+     "id": "walk",
+     "label": "起來走兩圈",
+     "relief": 18,
+     "minutes": 25,
+     "calm": 6
+    },
+    {
+     "id": "rub",
+     "label": "揉一揉肚子",
+     "relief": 12,
+     "minutes": 20,
+     "calm": 5
+    }
+   ],
+   "body": {
+    "stiff": "肚子有點脹，坐著不如站著。",
+    "ache": "小腹發沉，坐久了得換個姿勢；一整天都不太想吃東西。",
+    "flare": "脹得發硬，腰都直不利索；只能慢慢走兩步，別的什麼都不想幹。"
+   },
+   "voice": {
+    "base": "不提這件事；坐久了允許站起來走兩圈（「我起來一下」），回來接原話題。",
+    "flare": "允許一次離席、允許說話變得很省；禁止拿這個開玩笑，禁止描述排洩。"
+   },
+   "hormones": {
+    "t4": -15
+   },
+   "intro": "排便次數少、乾硬、費力。甲減讓腸道蠕動變慢，高鈣、低鉀也會加重；不是單純「上火」，長期靠瀉藥反而更糟。"
+  },
+  {
+   "slug": "dsh-cystitis",
+   "name": "膀胱炎",
+   "gain": 0.36,
+   "flareChance": 0.32,
+   "flareGain": 24,
+   "reliefs": [
+    {
+     "id": "water",
+     "label": "多喝點水",
+     "relief": 14,
+     "minutes": 30,
+     "calm": 5
+    },
+    {
+     "id": "toilet",
+     "label": "去一趟",
+     "relief": 20,
+     "minutes": 25,
+     "calm": 7
+    },
+    {
+     "id": "heat",
+     "label": "小腹熱敷",
+     "relief": 16,
+     "minutes": 25,
+     "calm": 6
+    }
+   ],
+   "body": {
+    "stiff": "總有點想去，去了又沒多少。",
+    "ache": "小腹下面墜著，去完還是覺得沒幹淨；坐久了更明顯。",
+    "flare": "一陣刺疼，得夾著腿慢慢走；剛去過又想去了。"
+   },
+   "voice": {
+    "base": "每輪最多一次「我去趟洗手間」，回來直接接原來的話題，不解釋。別主動提這件事。",
+    "flare": "允許句子結尾不拖、允許把長回覆拆成兩次；不要描述細節，不要自嘲。"
+   },
+   "hormones": {},
+   "intro": "尿頻、尿急、尿痛，女性多見。糖尿病控制差時尿糖高、區域性免疫弱，尿路感染更容易反覆。"
+  },
+  {
+   "slug": "dsh-dry-eye",
+   "name": "乾眼",
+   "gain": 0.26,
+   "flareChance": 0.22,
+   "flareGain": 14,
+   "reliefs": [
+    {
+     "id": "drop",
+     "label": "滴人工淚液",
+     "relief": 20,
+     "minutes": 30,
+     "calm": 7
+    },
+    {
+     "id": "close",
+     "label": "閉眼一分鐘",
+     "relief": 14,
+     "minutes": 20,
+     "calm": 5
+    },
+    {
+     "id": "towel",
+     "label": "熱毛巾敷眼",
+     "relief": 16,
+     "minutes": 25,
+     "calm": 6
+    }
+   ],
+   "body": {
+    "stiff": "眼睛有點幹，連著眨了兩下。",
+    "ache": "看字發澀，像裡面有細沙；得眯一下才對得上焦。",
+    "flare": "眼前糊成一片，眨好幾下才清楚；看東西得湊近一點。"
+   },
+   "voice": {
+    "base": "允許說一句「我看一下」再回答；允許把一句話讀慢一點。別提眼睛幹。",
+    "flare": "允許說看不清、允許讓使用者把某個詞再說一遍；不要描述眼球。"
+   },
+   "hormones": {
+    "testosterone": -8
+   },
+   "intro": "淚液不足或蒸發太快，眼乾、異物感、看螢幕久了刺痛。甲亢（尤其突眼型）和糖尿病都會影響淚腺與角膜神經。"
+  },
+  {
+   "slug": "dsh-eczema",
+   "name": "濕疹",
+   "gain": 0.3,
+   "flareChance": 0.26,
+   "flareGain": 20,
+   "reliefs": [
+    {
+     "id": "cream",
+     "label": "塗藥膏",
+     "relief": 20,
+     "minutes": 40,
+     "calm": 7
+    },
+    {
+     "id": "ice",
+     "label": "冰敷止癢",
+     "relief": 14,
+     "minutes": 20,
+     "calm": 5
+    },
+    {
+     "id": "glove",
+     "label": "戴上薄手套",
+     "relief": 10,
+     "minutes": 30,
+     "calm": 4
+    }
+   ],
+   "body": {
+    "stiff": "手肘內側有點癢，隔著袖子蹭了一下。",
+    "ache": "那片皮膚又紅又幹，越抓越癢；說話時手一直在桌子底下抓。",
+    "flare": "癢得坐不住，抓到破皮還是想抓；一句話說完得停一下才接得上。"
+   },
+   "voice": {
+    "base": "允許對話中間斷在「等一下」，允許把一句長句拆成兩次說；不要說「我濕疹」。",
+    "flare": "允許先說一句「等我一下」再回來接上；別反覆說癢，別自嘲。"
+   },
+   "hormones": {
+    "cortisol": 8
+   },
+   "intro": "皮膚屏障受損，乾燥、發紅、發癢，抓破容易感染。甲減讓皮膚更幹，皮質醇長期偏高又會壓住修復，濕疹因此更難收口。"
+  },
+  {
+   "slug": "dsh-frozen-shoulder",
+   "name": "肩周炎",
+   "gain": 0.42,
+   "flareChance": 0.22,
+   "flareGain": 20,
+   "reliefs": [
+    {
+     "id": "heat",
+     "label": "熱敷肩膀",
+     "relief": 24,
+     "minutes": 30,
+     "calm": 8
+    },
+    {
+     "id": "wallclimb",
+     "label": "爬牆練習",
+     "relief": 16,
+     "minutes": 25,
+     "calm": 6
+    },
+    {
+     "id": "rub",
+     "label": "讓人幫著揉一揉",
+     "relief": 18,
+     "minutes": 25,
+     "calm": 7
+    }
+   ],
+   "body": {
+    "stiff": "右肩抬到一半就卡住，穿外套得先歪一下身子。",
+    "ache": "手夠不到後背，梳頭要換另一隻手；夜裡壓到那邊會疼醒。",
+    "flare": "剛才想抬手拿東西，抬到一半疼得停住了；只能用另一隻手去接。"
+   },
+   "voice": {
+    "base": "涉及「拿、夠、舉、穿、掛」的動作時，允許換一種說法或者請人幫一下；不要硬撐著說沒事。",
+    "flare": "允許一個短促的「嘶」、允許把動作改口成「你幫我拿一下」；不要長篇解釋肩周炎。"
+   },
+   "hormones": {
+    "t4": -12,
+    "insulin": 6
+   },
+   "intro": "肩關節囊粘連，抬手受限、夜裡痛得睡不著。糖尿病是凍結肩的明確危險因素，甲減、甲旁減也可能摻一腳。"
+  },
+  {
+   "slug": "dsh-gout",
+   "name": "痛風",
+   "gain": 0.38,
+   "flareChance": 0.4,
+   "flareGain": 30,
+   "reliefs": [
+    {
+     "id": "colchicine",
+     "label": "吃藥",
+     "relief": 26,
+     "minutes": 45,
+     "calm": 10
+    },
+    {
+     "id": "elevate",
+     "label": "把腳墊高",
+     "relief": 16,
+     "minutes": 30,
+     "calm": 6
+    },
+    {
+     "id": "ice",
+     "label": "隔著毛巾冰敷",
+     "relief": 12,
+     "minutes": 20,
+     "calm": 5
+    }
+   ],
+   "body": {
+    "stiff": "大腳趾那兒有點脹，走路得歪著腳。",
+    "ache": "右腳大腳趾關節又紅又熱，被子壓著都疼；走一步抽一下。",
+    "flare": "那隻腳完全不敢落地，碰一下就跳起來；只能單腳蹦著走。"
+   },
+   "voice": {
+    "base": "涉及走動、站起來、出門時，允許說一句「我這兒不方便」；別硬撐說沒事。",
+    "flare": "允許短促的倒吸氣、允許一句話被疼截斷；不要長篇解釋病情。"
+   },
+   "hormones": {
+    "insulin": 15,
+    "cortisol": 5
+   },
+   "intro": "尿酸結晶沉在關節裡，大腳趾突然紅腫熱痛。胰島素抵抗會讓腎臟排尿酸變少，代謝症候群、甲減人群更容易發作。"
+  },
+  {
+   "slug": "dsh-hyperthyroid",
+   "name": "甲亢",
+   "gain": 0.34,
+   "flareChance": 0.3,
+   "flareGain": 22,
+   "reliefs": [
+    {
+     "id": "breathe",
+     "label": "坐下深呼吸",
+     "relief": 20,
+     "minutes": 25,
+     "calm": 7
+    },
+    {
+     "id": "nocaffeine",
+     "label": "少喝濃茶咖啡",
+     "relief": 12,
+     "minutes": 120,
+     "calm": 4
+    },
+    {
+     "id": "meds",
+     "label": "吃藥",
+     "relief": 22,
+     "minutes": 60,
+     "calm": 7
+    }
+   ],
+   "body": {
+    "stiff": "手有點抖，端水的時候看得出來；心跳比平時快。",
+    "ache": "一直怕熱，手心是汗；說話比平時快，一句接一句停不下來。",
+    "flare": "心慌得厲害，手抖到打字連擊；坐不住，話也搶著說。"
+   },
+   "voice": {
+    "base": "語速比平時快、句子更長、會搶半句（把對方要說的先說出來）。這是唯一一個「話變多」的病，別和別的病混。",
+    "flare": "允許一句話沒說完就接下一句、允許重複強調同一個詞；不要演成躁狂，不要報指標。"
+   },
+   "hormones": {
+    "t4": 20,
+    "cortisol": 6
+   },
+   "intro": "甲狀腺激素過多：心慌、怕熱、多汗、手抖、吃得多卻掉體重。這是本外掛裡唯一「內分泌是本體」的病，甲狀腺軸直接驅動。"
+  },
+  {
+   "slug": "dsh-ibs",
+   "name": "腸易激症候群",
+   "gain": 0.36,
+   "flareChance": 0.38,
+   "flareGain": 24,
+   "reliefs": [
+    {
+     "id": "bathroom",
+     "label": "去一趟",
+     "relief": 30,
+     "minutes": 35,
+     "calm": 12
+    },
+    {
+     "id": "heat",
+     "label": "熱水袋焐著",
+     "relief": 16,
+     "minutes": 30,
+     "calm": 6
+    },
+    {
+     "id": "pill",
+     "label": "吃一片藥",
+     "relief": 18,
+     "minutes": 40,
+     "calm": 7
+    }
+   ],
+   "body": {
+    "stiff": "肚子裡咕嚕了一聲，坐姿換了一下。",
+    "ache": "腸子一陣一陣地絞，坐著不如站著；隨時準備起身。",
+    "flare": "一陣急痛頂上來，必須先走開一趟；回來的時候臉色還沒緩過來。"
+   },
+   "voice": {
+    "base": "允許在對話中途離席一次：「你等我兩分鐘」；回來接著原來的話題，不要重新解釋一遍。",
+    "flare": "允許只說一句就暫時離開；不要描述排洩，不要拿這個開玩笑。"
+   },
+   "hormones": {
+    "cortisol": 10
+   },
+   "intro": "腹痛伴排便習慣改變，腹瀉與便秘可以交替，查不出器質性病變。甲亢、甲減都會改腸動力，焦慮和皮質醇也在裡面攪。"
+  },
+  {
+   "slug": "dsh-insomnia",
+   "name": "失眠",
+   "gain": 0.32,
+   "flareChance": 0.3,
+   "flareGain": 20,
+   "reliefs": [
+    {
+     "id": "dark",
+     "label": "關燈躺下",
+     "relief": 18,
+     "minutes": 45,
+     "calm": 9
+    },
+    {
+     "id": "noise",
+     "label": "聽點白噪音",
+     "relief": 14,
+     "minutes": 35,
+     "calm": 6
+    },
+    {
+     "id": "water",
+     "label": "起來喝口溫水",
+     "relief": 8,
+     "minutes": 20,
+     "calm": 3
+    }
+   ],
+   "body": {
+    "stiff": "眼睛發澀，腦子比平時慢半拍，話到嘴邊要繞一下。",
+    "ache": "已經三點多了，躺下也睡不著；找個詞要找一會兒，上一句說了什麼得往回撈。",
+    "flare": "一整夜沒閤眼。一句話說到一半忘了要說什麼，把兩件事接到了一起。"
+   },
+   "voice": {
+    "base": "句子變短、反應慢半拍；允許把詞換成一個更鈍的說法。別演成喝醉。",
+    "flare": "允許一句話說到一半停住、允許說「我忘了剛才要說什麼」；認錯一個字也允許，但別整段錯。"
+   },
+   "hormones": {
+    "cortisol": 12,
+    "melatonin": -15
+   },
+   "intro": "入睡難、易醒、早醒。皮質醇節律後移、褪黑素不足是常見生理基礎；甲亢和更年期激素波動也會把睡眠偷走。"
+  },
+  {
+   "slug": "dsh-kidney-stone",
+   "name": "腎結石",
+   "gain": 0.35,
+   "flareChance": 0.45,
+   "flareGain": 34,
+   "reliefs": [
+    {
+     "id": "painkiller",
+     "label": "止痛藥",
+     "relief": 30,
+     "minutes": 45,
+     "calm": 12
+    },
+    {
+     "id": "water",
+     "label": "猛灌水",
+     "relief": 12,
+     "minutes": 25,
+     "calm": 5
+    },
+    {
+     "id": "heat",
+     "label": "側腰熱敷",
+     "relief": 15,
+     "minutes": 25,
+     "calm": 6
+    }
+   ],
+   "body": {
+    "stiff": "後腰兩側有點沉，坐久了想站起來晃一下。",
+    "ache": "左邊後腰有一陣陣的鈍痛，往小腹那邊走；冒了一點汗。",
+    "flare": "絞痛一陣一陣地來，像有東西在裡面刮；坐不住，只能彎著腰。冷汗。"
+   },
+   "voice": {
+    "base": "不疼的時候完全正常，別提前演。疼起來只回一個字、或者乾脆停一會兒再說話。",
+    "flare": "疼的時候說不出成段的話：允許只回一個詞、允許「等我一下」，允許突然沉默。別描述器官。"
+   },
+   "hormones": {
+    "pth": 8
+   },
+   "intro": "尿裡礦物質結晶成石，腰腹絞痛、血尿。甲旁亢讓血鈣升高、尿鈣增多，是結石最經典的內分泌病因。"
+  },
+  {
+   "slug": "dsh-migraine",
+   "name": "偏頭痛",
+   "gain": 0.4,
+   "flareChance": 0.35,
+   "flareGain": 28,
+   "reliefs": [
+    {
+     "id": "dark",
+     "label": "躲進暗處",
+     "relief": 28,
+     "minutes": 50,
+     "calm": 12
+    },
+    {
+     "id": "painkiller",
+     "label": "止痛藥",
+     "relief": 24,
+     "minutes": 40,
+     "calm": 8
+    },
+    {
+     "id": "sleep",
+     "label": "睡一覺",
+     "relief": 36,
+     "minutes": 90,
+     "calm": 15
+    }
+   ],
+   "body": {
+    "stiff": "太陽穴有點緊，看螢幕久了發晃。",
+    "ache": "左邊太陽穴一下一下地跳，光有點刺眼；說話想省著點說。",
+    "flare": "眼前有一圈鋸齒一樣的光在閃，接著半邊頭像被箍住；聲音都嫌吵。"
+   },
+   "voice": {
+    "base": "句子變短，能一句說完的不要兩句；對亮和吵敏感，可以說一句「燈太亮了」。",
+    "flare": "允許要求關燈/小聲、允許回答只有半句；不要描述醫學。別把痛說得很戲劇化。"
+   },
+   "hormones": {
+    "melatonin": -10
+   },
+   "intro": "單側搏動性頭痛，怕光怕吵、噁心想吐。雌激素波動（經期前後）是女性偏頭痛的明確誘因，皮質醇與睡眠紊亂也會點火。"
+  },
+  {
+   "slug": "dsh-orthostatic",
+   "name": "體位性低血壓",
+   "gain": 0.28,
+   "flareChance": 0.3,
+   "flareGain": 22,
+   "reliefs": [
+    {
+     "id": "squat",
+     "label": "扶著蹲下",
+     "relief": 22,
+     "minutes": 20,
+     "calm": 8
+    },
+    {
+     "id": "sugar",
+     "label": "喝點糖水",
+     "relief": 16,
+     "minutes": 30,
+     "calm": 6
+    },
+    {
+     "id": "slow",
+     "label": "慢慢起身",
+     "relief": 12,
+     "minutes": 25,
+     "calm": 5
+    }
+   ],
+   "body": {
+    "stiff": "站起來的時候眼前灰了一下，順手扶了下桌沿。",
+    "ache": "起猛了就發黑，耳朵裡嗡一聲；得站定兩秒才敢邁步。",
+    "flare": "眼前直接黑掉一大半，只能扶著牆蹲下去；心跳得厲害。"
+   },
+   "voice": {
+    "base": "允許半句話斷在「等一下」，允許說一句「起猛了」；別每一輪都暈。",
+    "flare": "允許句子只剩半截、允許沉默幾秒再接；不要報血壓數字。"
+   },
+   "hormones": {
+    "cortisol": -8,
+    "epinephrine": -10
+   },
+   "intro": "起身時血壓掉下來，眼前發黑、頭暈甚至暈倒。腎上腺皮質功能不足、糖尿病神經病變、血容量低都會削弱身體的代償。"
+  },
+  {
+   "slug": "dsh-sleep-apnea",
+   "name": "睡眠呼吸暫停",
+   "gain": 0.3,
+   "flareChance": 0.26,
+   "flareGain": 20,
+   "reliefs": [
+    {
+     "id": "sidelying",
+     "label": "改成側躺",
+     "relief": 20,
+     "minutes": 30,
+     "calm": 8
+    },
+    {
+     "id": "nap",
+     "label": "白天補十分鐘",
+     "relief": 26,
+     "minutes": 25,
+     "calm": 9
+    },
+    {
+     "id": "cpap",
+     "label": "戴上呼吸機",
+     "relief": 30,
+     "minutes": 60,
+     "calm": 10
+    }
+   ],
+   "body": {
+    "stiff": "腦子像蒙了一層，別人說一句得在腦子裡過兩遍。",
+    "ache": "白天一直髮困；話說到一半會忘了原本要說什麼，得停一下重新找。",
+    "flare": "剛才那幾秒像是斷片，回過神來已經漏了半句；只能從頭再說一遍。"
+   },
+   "voice": {
+    "base": "允許找詞：一句話裡卡一下、換一個更笨的詞；允許把上一句的開頭重複一遍再往下說。別把困說成撒嬌。",
+    "flare": "允許一句話說到一半停住、然後說「我剛說到哪兒了」；不要拿打呼開玩笑。"
+   },
+   "hormones": {
+    "testosterone": -12,
+    "cortisol": 10,
+    "insulin": 10
+   },
+   "intro": "睡著後反覆憋氣、打鼾、白天犯困。肥胖與胰島素抵抗互為因果，甲減還會加重上氣道水腫，讓憋氣更頻繁。"
+  },
+  {
+   "slug": "dsh-tinnitus",
+   "name": "耳鳴",
+   "gain": 0.26,
+   "flareChance": 0.24,
+   "flareGain": 18,
+   "reliefs": [
+    {
+     "id": "noise",
+     "label": "開點白噪音",
+     "relief": 20,
+     "minutes": 35,
+     "calm": 8
+    },
+    {
+     "id": "move",
+     "label": "換個環境",
+     "relief": 14,
+     "minutes": 25,
+     "calm": 5
+    },
+    {
+     "id": "rub",
+     "label": "揉一揉耳後",
+     "relief": 10,
+     "minutes": 15,
+     "calm": 4
+    }
+   ],
+   "body": {
+    "stiff": "右耳裡有很細的一聲，像老電視沒關，安靜下來才聽得出。",
+    "ache": "那聲一直沒停，越安靜越響；聽人說話得偏一下頭，尾音才接得住。",
+    "flare": "尖鳴一下蓋過了大半句話，只撈到幾個字；只能讓人再說一遍。"
+   },
+   "voice": {
+    "base": "允許把使用者剛說過的一小段再問一次（「你剛說——」），一條回覆最多一次；別把聽不清演成冷淡。",
+    "flare": "允許重複一個詞、允許先按聽到的半句作答再把後半句補上；不要描述耳朵裡面。"
+   },
+   "hormones": {
+    "t4": -8
+   },
+   "intro": "耳內嗡嗡或蟬鳴，安靜時更明顯。甲亢、貧血、糖尿病神經病變都可能伴隨耳鳴；它常不是獨立病，而是別的系統在報警。"
+  },
+  {
+   "slug": "dsh-urticaria",
+   "name": "蕁麻疹",
+   "gain": 0.3,
+   "flareChance": 0.3,
+   "flareGain": 22,
+   "reliefs": [
+    {
+     "id": "antihistamine",
+     "label": "吃抗過敏藥",
+     "relief": 26,
+     "minutes": 40,
+     "calm": 9
+    },
+    {
+     "id": "coldpack",
+     "label": "冷敷一下",
+     "relief": 16,
+     "minutes": 20,
+     "calm": 5
+    },
+    {
+     "id": "loose",
+     "label": "換件寬鬆衣服",
+     "relief": 10,
+     "minutes": 25,
+     "calm": 4
+    }
+   ],
+   "body": {
+    "stiff": "脖子側面有點刺癢，撓一下就好，過一會兒換個地方。",
+    "ache": "手臂內側起了一片，越撓越熱；一陣一陣地癢，位置還會跑。",
+    "flare": "整片起來了，癢得坐不住；剛撓過的地方腫成一條一條的。"
+   },
+   "voice": {
+    "base": "允許話說一半停一下去撓，回來把剛才那句的開頭再說一遍（因為被打斷了）。別解釋這是什麼。",
+    "flare": "允許連著兩三次「等一下」；不要描述疹子長什麼樣，也不要自嘲。"
+   },
+   "hormones": {
+    "cortisol": 8
+   },
+   "intro": "皮膚突然起風團、劇癢，幾小時內可消退又再起。急性多與過敏或感染有關，慢性則常和自身免疫、甲狀腺抗體相關。"
+  }
+ ]
+}

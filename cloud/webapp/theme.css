@@ -1,0 +1,49 @@
+/* 🎨 主題（theme.js 設定，存在這支手機）
+   html[data-mode]：light／dark 強制淺色深色（沒設＝跟手機）
+   html[data-accent]：配色
+   html.dim：夜間把房間調暗一點 */
+html[data-mode="dark"] {
+  color-scheme: dark;
+  --bg-top: #0b1424; --bg-glow: #1b3a66;
+  --surface: rgba(18, 28, 46, 0.88); --surface-solid: #141e31;
+  --surface-2: rgba(255, 255, 255, 0.07); --surface-3: rgba(255, 255, 255, 0.12);
+  --separator: rgba(255, 255, 255, 0.10); --border: rgba(160, 200, 255, 0.18);
+  --text: #f2f6fc; --text-2: #a7b8cf; --text-3: #7f93ad;
+  --tint: #4da3ff; --tint-strong: #2f86f0; --pink: #ff8fc0;
+  --danger: #ff5b6e; --warn: #ffb648; --ok: #3fd27c;
+  --scrim: rgba(0, 0, 0, 0.45); --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+html[data-mode="light"] {
+  color-scheme: light;
+  --bg-top: #e6eef8; --bg-glow: #ffffff;
+  --surface: rgba(255, 255, 255, 0.92); --surface-solid: #f4f6fa;
+  --surface-2: #ffffff; --surface-3: rgba(0, 0, 0, 0.06);
+  --separator: rgba(60, 60, 67, 0.16); --border: rgba(60, 60, 67, 0.14);
+  --text: #111821; --text-2: #4d5b6e; --text-3: #6b7788;
+  --tint: #0a6fdc; --tint-strong: #0a6fdc; --pink: #c2306f;
+  --danger: #d70f2a; --warn: #b25f00; --ok: #1d8a49;
+  --scrim: rgba(0, 0, 0, 0.28); --shadow: 0 10px 30px rgba(20, 40, 80, 0.16);
+}
+
+/* 配色：只換主色（按鈕、開關、連結、選單上方那條） */
+html[data-accent="sakura"] { --tint: #ff6fa8; --tint-strong: #e5508f; --accent: #ff8fc0; --accent-2: #ffb3d1; }
+html[data-accent="mint"]   { --tint: #22c39a; --tint-strong: #149a78; --accent: #3fd8b0; --accent-2: #8ff0d4; }
+html[data-accent="lilac"]  { --tint: #9a7bff; --tint-strong: #7d5cf0; --accent: #b6a6ff; --accent-2: #ff9ec7; }
+html[data-accent="sunset"] { --tint: #ff8a3d; --tint-strong: #ef6c1a; --accent: #ffb072; --accent-2: #ff7e9d; }
+html[data-mode="light"][data-accent="sakura"] { --tint: #d6316f; --tint-strong: #c2306f; }
+html[data-mode="light"][data-accent="mint"]   { --tint: #0f8a6a; --tint-strong: #0f8a6a; }
+html[data-mode="light"][data-accent="lilac"]  { --tint: #6a4ee0; --tint-strong: #6a4ee0; }
+html[data-mode="light"][data-accent="sunset"] { --tint: #c4520b; --tint-strong: #c4520b; }
+html[data-accent] .switch.on { background: var(--tint); }
+html[data-accent] .pn-sheet .ks-btn:not(.ghost):not(.danger) { background: var(--tint-strong); border-color: var(--tint); }
+
+/* 夜間變暗：房間暗一點、字幕不刺眼 */
+html.dim #stage-bg { filter: brightness(.62) saturate(.85); transition: filter 1.2s ease; }
+html.dim #stage { filter: brightness(.86); }
+#stage-bg { transition: filter 1.2s ease; }
+
+.th-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.th-opt { padding: 10px 6px; border-radius: 12px; border: 2px solid transparent; background: rgba(255,255,255,.07); color: #fff; font-size: 13px; text-align: center; }
+.th-opt[aria-pressed="true"] { border-color: var(--tint, #4da3ff); background: rgba(255,255,255,.14); }
+.th-sw { display: block; height: 34px; border-radius: 9px; margin-bottom: 6px; background-size: cover; background-position: center 70%; }
+.th-dot { display: inline-block; width: 22px; height: 22px; border-radius: 50%; vertical-align: middle; margin-bottom: 4px; }

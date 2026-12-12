@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>蔚的記憶星圖</title>
+<style>
+:root{--txt:#eaf3ff;--sub:#9db7d6;--line:rgba(255,255,255,.12);--glass:rgba(255,255,255,.07)}
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}
+body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif;color:var(--txt);
+background:radial-gradient(1200px 700px at 50% 45%,#13294d 0,#08132a 55%,#030814 100%)}
+canvas{position:fixed;inset:0;width:100%;height:100%;cursor:crosshair}
+#top{position:fixed;left:0;right:0;top:0;display:flex;gap:8px;align-items:center;padding:10px 14px;
+background:linear-gradient(#030814cc,#03081400);z-index:2;flex-wrap:wrap}
+#top b{font-size:16px;letter-spacing:1px;margin-right:6px}
+#top small{color:var(--sub);font-size:12px}
+input,button{font:inherit;color:var(--txt);background:var(--glass);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+button{cursor:pointer}button:hover{background:rgba(255,255,255,.16)}
+#q{width:150px}#add{flex:1;min-width:140px}
+label{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:4px}
+#card{position:fixed;right:14px;bottom:14px;width:min(340px,calc(100% - 28px));padding:14px;border-radius:16px;
+background:rgba(10,24,48,.88);border:1px solid var(--line);backdrop-filter:blur(12px);display:none;z-index:3}
+#card.show{display:block}
+#card .t{font-size:15px;line-height:1.6;margin-bottom:8px;white-space:pre-wrap}
+#card .m{font-size:12px;color:var(--sub);line-height:1.7}
+#card .row{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+#legend{position:fixed;left:14px;bottom:12px;font-size:11px;color:var(--sub);line-height:1.7;z-index:2;
+background:rgba(3,8,20,.55);padding:8px 10px;border-radius:12px}
+#legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 4px 0 8px;vertical-align:-1px}
+#msg{position:fixed;left:50%;top:60px;transform:translateX(-50%);font-size:13px;color:#ffd58a;z-index:3}
+</style></head><body>
+<canvas id="sky"></canvas>
+<div id="top">
+  <b>⭐ 蔚的記憶星圖</b><small id="stat"></small>
+  <input id="q" placeholder="找星星…">
+  <label><input type="checkbox" id="showGone">顯示已淡出／刪除</label>
+  <input id="add" placeholder="手動幫她記一條（按 Enter）" maxlength="200">
+  <button id="reload" title="重新整理">↻</button>
+</div>
+<div id="msg"></div>
+<div id="legend">
+  亮度＝鮮活度（越久越暗）　大小＝重要度　離中心越遠＝越早記的<br>
+  顏色：<i style="background:#ffd27a"></i>開心<i style="background:#8fb8ff"></i>難過／擔心<i style="background:#e6f3ff"></i>平常<i style="background:#ff9ad5"></i>長期事實
+  閃爍＝剛剛被想起來　連線＝同一件事的新舊版本（打勾「顯示已淡出」才看得到舊的）
+</div>
+<div id="card"><div class="t" id="ct"></div><div class="m" id="cm"></div>
+  <div class="row"><button id="bImp"></button><button id="bDel"></button><button id="bClose">關閉</button></div></div>
+<script>
+const TOKEN="__TOKEN__";
+const cv=document.getElementById('sky'),cx=cv.getContext('2d');
+let W=0,H=0,DPR=1,stars=[],data=null,sel=null,hover=null,t0=performance.now();
+let bg=[];
+function resize(){DPR=window.devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
+  bg=[];for(let i=0;i<220;i++)bg.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*0.9+0.2,p:Math.random()*6})}
+addEventListener('resize',()=>{resize();layout()});resize();
+async function api(path,body){const r=await fetch(path,{method:body?'POST':'GET',headers:{'X-UI-Token':TOKEN,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});return r.json()}
+function say(s){const m=document.getElementById('msg');m.textContent=s;clearTimeout(say.t);say.t=setTimeout(()=>m.textContent='',2600)}
+function color(s){if(s.category==='stable_profile')return[255,154,213];const e=s.emotion;if(e==null||Math.abs(e)<0.15)return[230,243,255];return e>0?[255,210,122]:[143,184,255]}
+function layout(){
+  if(!data)return;const q=document.getElementById('q').value.trim(),gone=document.getElementById('showGone').checked;
+  const maxAge=Math.max(30,...data.stars.map(s=>s.ageDays));const R=Math.min(W,H)*0.43,cxm=W/2,cym=H/2+18;
+  const list=data.stars.filter(s=>gone||(!s.deleted&&!s.superseded));
+  const order=[...list].sort((a,b)=>a.ageDays-b.ageDays).map(s=>s.id);
+  stars=list.map(s=>{
+    const rank=(order.indexOf(s.id)+1)/Math.max(1,list.length);
+    const ang=(s.seed/100000)*Math.PI*2, rr=0.15+0.85*Math.sqrt(0.5*rank+0.5*s.ageDays/maxAge);
+    const jitter=((s.seed*7919)%1000)/1000*0.12;
+    return Object.assign({},s,{x:cxm+Math.cos(ang)*R*(rr+jitter)*1.25,y:cym+Math.sin(ang)*R*(rr+jitter)*0.85,
+      size:(s.importance>=1?5.5:3.6)+Math.min(2.5,s.recalls*0.3),
+      match:!q||s.text.includes(q)||(s.key||'').includes(q)||(s.tags||[]).join(' ').includes(q)})});
+  for(let it=0;it<60;it++){let moved=false;            // 星星太近就推開一點，字才不會疊在一起
+    for(let i=0;i<stars.length;i++)for(let j=i+1;j<stars.length;j++){const a=stars[i],b=stars[j];
+      const dx=b.x-a.x,dy=b.y-a.y;if(Math.abs(dx)<160&&Math.abs(dy)<22){const k=(22-Math.abs(dy))/2+0.5,sg=dy>=0?1:-1;a.y-=sg*k;b.y+=sg*k;moved=true}}
+    for(const s of stars){s.x=Math.max(20,Math.min(W-150,s.x));s.y=Math.max(90,Math.min(H-70,s.y))}
+    if(!moved)break}
+  const st=document.getElementById('stat');
+  const alive=data.stars.filter(s=>!s.deleted&&!s.superseded).length;
+  st.textContent=`共 ${alive} 顆　今天她自己記了 ${data.today}/${data.quota}　半衰期 ${data.halfLife} 天`+
+    (data.lastRecall&&data.lastRecall.query?`　上次想起：「${data.lastRecall.query.slice(0,16)}」→ ${data.lastRecall.picked.length} 條`:'')+
+    (data.where==='cloud'?'　☁ 桌面／Discord／iPhone 共用':'　💻 只在這台電腦');
+  if(data.warn)say(data.warn);
+}
+function draw(now){
+  const t=(now-t0)/1000;cx.clearRect(0,0,W,H);
+  for(const b of bg){cx.globalAlpha=0.25+0.25*Math.sin(t*0.8+b.p);cx.fillStyle='#bcd6ff';cx.beginPath();cx.arc(b.x,b.y,b.r,0,7);cx.fill()}
+  cx.globalAlpha=1;
+  // 星座線：同一個事實鍵前綴
+  const groups={};for(const s of stars){if(s.key&&!s.deleted)(groups[s.key]=groups[s.key]||[]).push(s)}
+  cx.lineWidth=0.7;
+  for(const g in groups){const a=groups[g].sort((p,q)=>p.ageDays-q.ageDays);if(a.length<2)continue;
+    cx.strokeStyle='rgba(160,200,255,.18)';cx.beginPath();cx.moveTo(a[0].x,a[0].y);for(const s of a.slice(1))cx.lineTo(s.x,s.y);cx.stroke()}
+  for(const s of stars){
+    const [r,g,b]=color(s);let a=0.18+0.82*s.fresh;if(s.deleted||s.superseded)a=0.12;if(!s.match)a*=0.15;
+    let size=s.size;if(s.lit){size*=1.25+0.25*Math.sin(t*5);a=Math.min(1,a+0.3)}
+    if(s===hover||s===sel)size*=1.5;
+    const glow=cx.createRadialGradient(s.x,s.y,0,s.x,s.y,size*5);
+    glow.addColorStop(0,`rgba(${r},${g},${b},${a*0.55})`);glow.addColorStop(1,`rgba(${r},${g},${b},0)`);
+    cx.fillStyle=glow;cx.beginPath();cx.arc(s.x,s.y,size*5,0,7);cx.fill();
+    cx.fillStyle=`rgba(${r},${g},${b},${a})`;cx.beginPath();cx.arc(s.x,s.y,size,0,7);cx.fill();
+    if(s.category==='stable_profile'&&a>0.2){cx.strokeStyle=`rgba(${r},${g},${b},${a*0.7})`;cx.lineWidth=1;cx.beginPath();
+      cx.moveTo(s.x-size*3,s.y);cx.lineTo(s.x+size*3,s.y);cx.moveTo(s.x,s.y-size*3);cx.lineTo(s.x,s.y+size*3);cx.stroke()}
+  }
+  if(stars.length<=40){cx.font='12px "Microsoft JhengHei",sans-serif';
+    for(const s of stars){if(s===hover||!s.match||s.deleted||s.superseded)continue;const txt=s.text.length>12?s.text.slice(0,12)+'…':s.text;
+      cx.fillStyle=`rgba(220,235,255,${0.25+0.5*s.fresh})`;cx.fillText(txt,s.x+s.size+6,s.y+4)}}
+  if(hover&&hover!==sel){cx.font='13px "Microsoft JhengHei",sans-serif';const txt=hover.text.length>24?hover.text.slice(0,24)+'…':hover.text;
+    const w=cx.measureText(txt).width+16;let x=Math.min(W-w-6,hover.x+12),y=hover.y-14;
+    cx.fillStyle='rgba(8,20,40,.85)';cx.fillRect(x,y-16,w,24);cx.fillStyle='#eaf3ff';cx.fillText(txt,x+8,y+1)}
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+function pick(e){let best=null,bd=18*18;for(const s of stars){const d=(s.x-e.clientX)**2+(s.y-e.clientY)**2;if(d<bd){bd=d;best=s}}return best}
+cv.addEventListener('mousemove',e=>{hover=pick(e);cv.style.cursor=hover?'pointer':'crosshair'});
+cv.addEventListener('click',e=>{const s=pick(e);if(s)show(s);else hide()});
+function show(s){sel=s;document.getElementById('card').classList.add('show');
+  document.getElementById('ct').textContent=s.text;
+  document.getElementById('cm').innerHTML=[
+    s.when?`記下：${s.when}`:'',(s.category==='stable_profile'?'長期事實（不會淡）':'鮮活度 '+Math.round(s.fresh*100)+'%'),s.importance>=1?'⭐ 很重要（淡得慢）':'一般',
+    s.recalls?`被想起 ${s.recalls} 次`:'還沒被想起過',s.key?`事實鍵：${s.key}`:'',s.source||'',
+    s.superseded?'（已被新的取代）':'',s.deleted?'（已刪除）':''].filter(Boolean).map(x=>x.replace(/</g,'&lt;')).join('　');
+  document.getElementById('bImp').textContent=s.importance>=1?'改成一般':'設成很重要';
+  document.getElementById('bDel').textContent=(s.deleted||s.superseded)?'復原':'刪除'}
+function hide(){sel=null;document.getElementById('card').classList.remove('show')}
+document.getElementById('bClose').onclick=hide;
+document.getElementById('bDel').onclick=async()=>{if(!sel)return;const op=(sel.deleted||sel.superseded)?'restore':'forget';
+  const r=await api('/api/memory',{op,id:sel.id});say(r.error||(op==='forget'?'刪掉了（打勾「顯示已淡出」可以復原）':'復原了'));hide();load()};
+document.getElementById('bImp').onclick=async()=>{if(!sel)return;const r=await api('/api/memory',{op:'importance',id:sel.id,value:sel.importance>=1?0.5:1});say(r.error||'改好了');hide();load()};
+document.getElementById('add').addEventListener('keydown',async e=>{if(e.key!=='Enter')return;const v=e.target.value.trim();if(!v)return;
+  const r=await api('/api/memory',{op:'add',text:v});say(r.error||r.message||'記下了，多了一顆星');e.target.value='';load()});
+document.getElementById('q').addEventListener('input',layout);
+document.getElementById('showGone').addEventListener('change',layout);
+document.getElementById('reload').onclick=load;
+async function load(){try{data=await api('/api/memory');if(data.error){say(data.error);return}layout()}catch(e){say('讀不到記憶：'+e.message)}}
+load();setInterval(load,20000);
+</script></body></html>

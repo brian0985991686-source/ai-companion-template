@@ -1,0 +1,57 @@
+{
+  "_說明": "蔚每天分享新聞的設定。改完推上 GitHub，Render 重新部署後就生效。likes＝她喜歡的主題、avoid＝她不碰的；per_day＝一天幾則（[3,4]＝3或4則）；window＝幾點到幾點之間傳（台灣時間）。",
+  "_來源說明": "feeds 可以加減。兩種寫法：{\"name\":\"名字\",\"url\":\"任何 RSS 網址\"}，或 {\"name\":\"名字\",\"query\":\"關鍵字 OR 關鍵字\"}（用 Google 新聞搜尋台灣繁中新聞）。影片網站（YouTube 等）她讀不到內容，會自動跳過。",
+  "likes": "鯨魚和海洋動物、可愛的動物、白米飯和台灣美食、動漫和遊戲、寶可夢、AI 和電腦科技、程式和繪圖軟體、太空和奇怪的科學發現、世界各地的旅行景點",
+  "avoid": "政治口水、社會案件、車禍、死亡災難、八卦醜聞、股市、業配廣告",
+  "per_day": [
+    3,
+    4
+  ],
+  "window": [
+    9,
+    23
+  ],
+  "fetch_per_feed": 15,
+  "feeds": [
+    {
+      "name": "巴哈姆特 GNN（遊戲動漫）",
+      "url": "https://gnn.gamer.com.tw/rss_utf8.xml"
+    },
+    {
+      "name": "科技新報",
+      "url": "https://technews.tw/feed/"
+    },
+    {
+      "name": "Yahoo 科技",
+      "url": "https://tw.news.yahoo.com/rss/technology"
+    },
+    {
+      "name": "泛科學",
+      "url": "https://pansci.asia/feed"
+    },
+    {
+      "name": "研之有物（中研院）",
+      "url": "http://research.sinica.edu.tw/feed/"
+    },
+    {
+      "name": "上下游（農業美食）",
+      "url": "https://www.newsmarket.com.tw/feed/"
+    },
+    {
+      "name": "自由時報 生活",
+      "url": "https://news.ltn.com.tw/rss/life.xml"
+    },
+    {
+      "name": "中央社 娛樂",
+      "url": "https://feeds.feedburner.com/rsscna/stars"
+    },
+    {
+      "name": "海洋動物",
+      "query": "鯨魚 OR 海豚 OR 海洋生物 OR 海龜"
+    },
+    {
+      "name": "可愛動物",
+      "query": "動物園 OR 貓咪 OR 狗狗 OR 萌寵"
+    }
+  ]
+}

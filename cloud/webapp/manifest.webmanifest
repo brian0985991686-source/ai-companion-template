@@ -1,0 +1,10 @@
+{
+  "name": "__APP_NAME__",
+  "short_name": "__APP_NAME__",
+  "description": "蔚的隨身 Live2D 語音互動夥伴（與 Discord 共享記憶）",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#09111e",
+  "theme_color": "#09111e"
+}

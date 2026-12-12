@@ -1,0 +1,226 @@
+/* 蔚 · 新版介面（2026-12）── 疊在 style.css 後面，只改外觀，功能不動。
+   想法：像 iPhone 鎖定畫面的小工具那樣「透明打底＋細白框」，讓她和房間露出來；
+   常用的東西放在拇指搆得到的下方（＋ 快捷列、打字、按住說話），其他收進 ☰。
+   🔋 省電：預設不用毛玻璃（backdrop-filter 疊在 Live2D 上會讓手機每一幀重算）。
+      想要毛玻璃可以到 ☰ → 設定 →「毛玻璃效果」打開（html.blur）。 */
+
+:root {
+  /* 舞台上的東西（不分淺色深色，都用深色半透明＋白字，跟鎖定畫面一樣在照片上都看得清楚） */
+  --on-stage: rgba(12, 18, 30, 0.34);
+  --on-stage-2: rgba(12, 18, 30, 0.52);
+  --on-stage-press: rgba(255, 255, 255, 0.16);
+  --stage-line: rgba(255, 255, 255, 0.30);
+  --stage-line-soft: rgba(255, 255, 255, 0.16);
+  --stage-text: #ffffff;
+  --stage-text-2: rgba(255, 255, 255, 0.78);
+  --stage-shadow: 0 1px 2px rgba(0, 0, 0, .55), 0 0 10px rgba(0, 0, 0, .25);
+  --accent: #5fb0ff;
+  --accent-2: #ff8fc0;
+  --r-lg: 22px;
+}
+html.blur {
+  --on-stage: rgba(20, 28, 44, 0.22);
+  --on-stage-2: rgba(20, 28, 44, 0.38);
+}
+
+/* ---------- 共用：舞台上的「透明玻璃」 ---------- */
+#topbar .status-pill, #topbar .icon-btn,
+#subtitle-box, #text-input-bar, #btn-plus, .tray .tr-btn {
+  background: var(--on-stage);
+  border: 1px solid var(--stage-line);
+  color: var(--stage-text);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), 0 4px 18px rgba(0, 0, 0, .14);
+}
+html.blur #topbar .status-pill, html.blur #topbar .icon-btn,
+html.blur #subtitle-box, html.blur #text-input-bar, html.blur #btn-plus, html.blur .tray .tr-btn {
+  -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
+}
+
+/* ---------- 頂部 ---------- */
+#topbar { top: calc(var(--safe-t) + 6px); }
+#topbar .status-pill { min-height: 36px; padding: 0 12px; font-size: 14px; text-shadow: var(--stage-shadow); }
+#topbar .icon-btn { width: 40px; height: 40px; font-size: 18px; }
+#topbar .icon-btn:active { background: var(--on-stage-press); }
+#topbar .burger i { background: #fff; }
+.top-primary { gap: 8px; }
+
+/* ---------- 上面那排小膠囊（vitals.js）：透明打底、細白框 ---------- */
+#vitals { top: calc(var(--safe-t) + 54px); gap: 6px; padding: 1px 0 3px; }
+#vitals .vt-chip {
+  height: 30px; padding: 0 11px; background: var(--on-stage); border: 1px solid var(--stage-line);
+  color: var(--stage-text); font-weight: 600; text-shadow: var(--stage-shadow);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10);
+}
+#vitals .vt-chip:active { background: var(--on-stage-press); }
+#vitals .vt-chip.vt-class { border-color: rgba(140, 200, 255, .75); }
+#vitals .vt-chip.vt-warm { border-color: rgba(255, 150, 195, .85); background: rgba(150, 30, 80, .30); }
+#vitals .vt-meter { background: rgba(255, 255, 255, .22); }
+#vitals.open .vt-chip { background: var(--on-stage-2); }
+html.blur #vitals .vt-chip { -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); }
+
+/* ---------- 今天面板（點小膠囊打開） ---------- */
+.today {
+  position: absolute; z-index: 12;
+  top: calc(var(--safe-t) + 92px); left: calc(var(--safe-l) + 12px); right: calc(var(--safe-r) + 12px);
+  max-width: 560px; margin: 0 auto;
+  color: var(--stage-text); text-shadow: var(--stage-shadow);
+  animation: td-in .25s cubic-bezier(.2, .8, .2, 1);
+}
+@keyframes td-in { from { opacity: 0; transform: translateY(-6px); } }
+.today button { color: inherit; }
+.td-more {
+  padding: 12px 14px 14px; border-radius: 22px;
+  background: rgba(12, 18, 30, .62); border: 1px solid var(--stage-line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 10px 30px rgba(0, 0, 0, .25);
+  max-height: 58dvh; overflow-y: auto; overscroll-behavior: contain;
+}
+html.blur .td-more { background: rgba(12, 18, 30, .42); -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3); }
+.td-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.td-head b { font-size: 17px; }
+.td-x { width: 32px; height: 32px; border-radius: 50%; border: none; background: rgba(255, 255, 255, .14); font-size: 14px; }
+.td-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.td-cols section { min-width: 0; position: relative; }
+.td-cols section.period::before {
+  content: ""; position: absolute; inset: -6px -8px; border-radius: 14px; pointer-events: none;
+  background: radial-gradient(120% 80% at 100% 0, rgba(255, 110, 170, .28), rgba(255, 110, 170, 0) 70%);
+}
+.td-more h5 { margin: 8px 0 4px; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--stage-text-2); }
+.td-tl { list-style: none; margin: 0; padding: 0; }
+.td-tl li { position: relative; display: flex; gap: 8px; padding: 4px 0 4px 16px; font-size: 14px; }
+.td-tl li::before { content: ""; position: absolute; left: 3px; top: 10px; width: 7px; height: 7px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .7); }
+.td-tl li::after { content: ""; position: absolute; left: 7px; top: 19px; bottom: -7px; width: 1px; background: rgba(255, 255, 255, .25); }
+.td-tl li:last-child::after { display: none; }
+.td-tl li.now::before { background: #3fd27c; border-color: #3fd27c; box-shadow: 0 0 6px #3fd27c; }
+.td-tl b { flex: none; min-width: 40px; font-variant-numeric: tabular-nums; font-weight: 600; }
+.td-tl span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.td-line { font-size: 14px; line-height: 1.45; margin-top: 2px; }
+.td-big { font-size: 18px; font-weight: 700; }
+.td-sub { font-size: 13px; color: var(--stage-text-2); }
+.td-pink { color: #ffc2dc; font-weight: 600; }
+.td-warn { color: #ffd59a; font-weight: 600; }
+.td-hunger { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.td-meter { display: inline-block; flex: 1; min-width: 50px; height: 7px; border-radius: 4px; background: rgba(255, 255, 255, .22); overflow: hidden; }
+.td-meter b { display: block; height: 100%; border-radius: 4px; }
+.td-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.td-acts button {
+  min-height: 36px; padding: 0 12px; border-radius: 18px; font-size: 14px; font-weight: 600;
+  background: rgba(255, 255, 255, .14); border: 1px solid var(--stage-line-soft); text-shadow: none;
+}
+.td-acts button:active { background: rgba(255, 255, 255, .26); }
+@media (max-width: 360px) { .td-cols { grid-template-columns: 1fr; } }
+
+/* ---------- 下方：字幕泡泡 ---------- */
+#bottom-dock { gap: 8px; bottom: calc(var(--safe-b) + 10px); }
+#subtitle-box {
+  position: relative; align-self: flex-start; max-width: 100%;
+  border-radius: 20px 20px 20px 6px; padding: 10px 14px 11px;
+  background: var(--on-stage-2); text-shadow: 0 1px 2px rgba(0, 0, 0, .45);
+}
+#subtitle-speaker { color: #9fd0ff; font-size: 12px; letter-spacing: .06em; }
+#subtitle-text { font-size: 17px; color: #fff; }
+
+/* ＋ 快捷列：拇指一按就到 */
+.tray {
+  display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 2px; scrollbar-width: none;
+  -webkit-overflow-scrolling: touch; animation: tray-in .22s cubic-bezier(.2, .8, .2, 1);
+}
+.tray::-webkit-scrollbar { display: none; }
+@keyframes tray-in { from { opacity: 0; transform: translateY(8px); } }
+.tray .tr-item {
+  flex: none; width: 62px; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  border: none; background: none; padding: 0; color: #fff; font-size: 12px; font-weight: 600;
+  text-shadow: var(--stage-shadow);
+}
+.tray .tr-btn, .tray .wm-btn {
+  width: 52px !important; height: 52px !important; margin: 0 !important; border-radius: 16px !important;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 24px !important;
+  pointer-events: none;
+}
+.tray .wm-btn { background: var(--on-stage) !important; border: 1px solid var(--stage-line) !important; }
+.tray .tr-item:active .tr-btn, .tray .tr-item:active .wm-btn { background: var(--on-stage-press) !important; }
+
+/* 打字列＋按住說話 */
+.composer { display: flex; align-items: center; gap: 8px; }
+#controls[hidden] { display: none !important; }
+#btn-plus {
+  flex: none; width: 46px; height: 46px; border-radius: 50%; padding: 0;
+  font-size: 24px; font-weight: 300; line-height: 1; transition: transform .2s ease;
+}
+#btn-plus[aria-expanded="true"] { transform: rotate(45deg); background: var(--on-stage-press); }
+#text-input-bar {
+  flex: 1; min-width: 0; min-height: 46px; padding: 0 4px 0 14px; gap: 2px; border-radius: 23px;
+}
+#text-input { height: 44px; padding: 0; color: #fff; font-size: 16px; text-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
+#text-input::placeholder { color: rgba(255, 255, 255, .72); }
+#btn-tap-talk {
+  flex: none; width: 38px; height: 38px; padding: 0; border-radius: 50%; border: none;
+  background: transparent; font-size: 18px;
+}
+#btn-tap-talk.active { background: rgba(255, 91, 110, .55); }
+#btn-send {
+  width: 36px; height: 36px; padding: 0; border-radius: 50%; font-size: 19px; font-weight: 800; line-height: 1;
+  background: var(--accent); color: #04223f;
+}
+#btn-mic {
+  flex: none; width: 54px; height: 54px; max-width: none; padding: 0; border-radius: 50%;
+  background: linear-gradient(160deg, #6cc0ff, #2f86f0); box-shadow: 0 6px 18px rgba(47, 134, 240, .45), inset 0 1px 0 rgba(255, 255, 255, .4);
+  transition: width .2s ease, border-radius .2s ease, background .2s ease;
+}
+#btn-mic .mic-ico { font-size: 23px; }
+#btn-mic .mic-label { display: none; }
+/* 按住的時候：整條變成紅色的「放開送出」，比較不會誤會 */
+.composer:has(#btn-mic.recording) #btn-plus,
+.composer:has(#btn-mic.recording) #text-input-bar { display: none; }
+#btn-mic.recording { flex: 1; width: auto; border-radius: 27px; background: linear-gradient(160deg, #ff7a8a, #e9364f); gap: 8px; }
+#btn-mic.recording .mic-label { display: inline; font-size: 17px; font-weight: 700; color: #fff; }
+#btn-mic.recording .mic-ring { border-radius: 27px; }
+
+/* 鍵盤打開時（輸入框有焦點）：今天小卡收起來，留空間給她 */
+body:has(#text-input:focus) .today, body:has(#text-input:focus) #vitals { display: none; }
+
+/* ---------- ☰ 功能：圖示格子 ---------- */
+.tiles {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 6px;
+  padding: 12px 6px 14px; border-radius: 16px; background: var(--surface-2);
+}
+.tile {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0;
+  padding: 0; border: none; background: none; color: var(--text); font-size: 12.5px; font-weight: 500; line-height: 1.25;
+  text-align: center;
+}
+.tile .ti {
+  width: 54px; height: 54px; border-radius: 15px; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 26px; background: var(--g, linear-gradient(160deg, #6cb6ff, #2f6fd8));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 4px 12px rgba(0, 0, 0, .16);
+  transition: transform .12s ease;
+}
+.tile:active .ti { transform: scale(.92); }
+.tile .tl { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tiles[data-g="跟她互動"] { --g: linear-gradient(160deg, #ff9ec7, #e5508f); }
+.tiles[data-g="她的近況"] { --g: linear-gradient(160deg, #8fd0ff, #3a8be0); }
+.tiles[data-g="生活"] { --g: linear-gradient(160deg, #8ee6b0, #2aa866); }
+.tiles[data-g="聊天"] { --g: linear-gradient(160deg, #b6a6ff, #6a52e0); }
+.tiles[data-g="設定"] { --g: linear-gradient(160deg, #c3ccd8, #7b8796); }
+.tiles[data-g="其他"] { --g: linear-gradient(160deg, #ffd28a, #ee9a2a); }
+.tiles + .list { margin-top: 10px; }
+
+/* 側拉：玻璃感一點的標題列 */
+.side-drawer { border-left: 1px solid var(--border); }
+.seg { border-radius: 14px; }
+.seg button { border-radius: 11px; }
+
+/* ---------- 小螢幕（iPhone SE / mini） ---------- */
+@media (max-width: 360px) {
+  .tiles { grid-template-columns: repeat(4, 1fr); gap: 12px 2px; }
+  .tile .ti { width: 48px; height: 48px; font-size: 23px; }
+}
+@media (min-width: 700px) {
+  .today { left: 50%; right: auto; width: 560px; transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #btn-plus, #btn-mic { transition: none; }
+}
+
+/* 生理期：不用 🩸，改成粉紅小圓點 */
+.pdot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #ff9cc6; box-shadow: 0 0 6px rgba(255, 156, 198, .8); margin-right: 6px; vertical-align: middle; position: relative; top: -1px; }
+#vitals .vt-chip .pdot { margin-right: 2px; }
